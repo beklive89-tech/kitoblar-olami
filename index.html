@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitoblar Olami — Zamonaviy Onlayn Kitob Do‘koni</title>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- Yuqori axborot paneli -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <span><i class="fa-solid fa-truck-fast"></i> 300 000 so‘mdan yuqori xaridlarga O‘zbekiston bo‘ylab bepul yetkazib berish!</span>
+            <div class="top-bar-links">
+                <a href="tel:+998901234567"><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</a>
+                <span>|</span>
+                <span>Ish vaqti: 09:00 – 21:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asosiy Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">📚</span>
+                <div class="logo-text">
+                    <span class="brand-name">Kitoblar Olami</span>
+                    <span class="brand-sub">Bilim va ma'rifat maskani</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Bosh sahifa</a></li>
+                    <li><a href="#catalog" class="nav-link">Barcha kitoblar</a></li>
+                    <li class="dropdown">
+                        <a href="#catalog" class="nav-link">Kategoriyalar <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu" id="navCategoryDropdown">
+                            <li><a href="#catalog" data-cat="all">Barcha kategoriyalar</a></li>
+                            <li><a href="#catalog" data-cat="Badiiy adabiyot">Badiiy adabiyot</a></li>
+                            <li><a href="#catalog" data-cat="Biznes va motivatsiya">Biznes va motivatsiya</a></li>
+                            <li><a href="#catalog" data-cat="Psixologiya">Psixologiya</a></li>
+                            <li><a href="#catalog" data-cat="Tarix">Tarix</a></li>
+                            <li><a href="#catalog" data-cat="Diniy adabiyot">Diniy adabiyot</a></li>
+                            <li><a href="#catalog" data-cat="Bolalar kitoblari">Bolalar kitoblari</a></li>
+                            <li><a href="#catalog" data-cat="Ilmiy kitoblar">Ilmiy kitoblar</a></li>
+                            <li><a href="#catalog" data-cat="Bestsellerlar">Bestsellerlar</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#discounts" class="nav-link">Chegirmalar</a></li>
+                    <li><a href="#about" class="nav-link">Biz haqimizda</a></li>
+                    <li><a href="#contact" class="nav-link">Aloqa</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="navSearchInput" placeholder="Kitob yoki muallif izlang...">
+                    <button type="button" id="navSearchBtn" aria-label="Qidirish">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <button class="icon-btn" id="wishlistToggleBtn" aria-label="Sevimlilar" title="Sevimlilar">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+
+                <button class="icon-btn" id="cartToggleBtn" aria-label="Savatcha" title="Savatcha">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content fade-in-up">
+                <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Yangi 2026-yil kolleksiyasi</span>
+                <h1 class="hero-title">Kitoblar bilan yangi olamni kashf eting!</h1>
+                <p class="hero-subtitle">Bilim, ilhom va muvaffaqiyat sari birinchi qadamni biz bilan boshlang. Jahon va o‘zbek adabiyotining eng sara durdonalari bir joyda.</p>
+                <div class="hero-btns">
+                    <a href="#catalog" class="btn btn-primary">
+                        <span>Kitoblarni ko‘rish</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#bestsellers" class="btn btn-outline">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Bestsellerlar</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>5 000+</strong>
+                        <span>Kitob turlari</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong>24 soat</strong>
+                        <span>Tezkor yetkazish</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong>4.9/5</strong>
+                        <span>Mijozlar bahosi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual fade-in-right">
+                <div class="hero-card-stack">
+                    <div class="floating-badge badge-top">
+                        <i class="fa-solid fa-award"></i>
+                        <div>
+                            <strong>100% Asl nashrlar</strong>
+                            <span>Sifat kafolati</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80" alt="Kitoblar olami kolleksiyasi" class="hero-main-img">
+                    <div class="floating-badge badge-bottom">
+                        <i class="fa-solid fa-percent"></i>
+                        <div>
+                            <strong>-30% gacha chegirma</strong>
+                            <span>Haftalik aksiyalar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asosiy Katalog va Filtrlar -->
+    <section class="catalog-section section-padding" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Keng tanlov</span>
+                <h2 class="section-title">Barcha kitoblar katalogi</h2>
+                <p class="section-desc">O‘zingizga mos janrni tanlang yoki muallif va kitob nomi bo‘yicha tezkor qidiring</p>
+            </div>
+
+            <!-- Kategoriya Tugmalari -->
+            <div class="category-pills" id="categoryPills">
+                <button class="cat-pill active" data-category="all">Barchasi</button>
+                <button class="cat-pill" data-category="Badiiy adabiyot">Badiiy adabiyot</button>
+                <button class="cat-pill" data-category="Biznes va motivatsiya">Biznes va motivatsiya</button>
+                <button class="cat-pill" data-category="Psixologiya">Psixologiya</button>
+                <button class="cat-pill" data-category="Tarix">Tarix</button>
+                <button class="cat-pill" data-category="Diniy adabiyot">Diniy adabiyot</button>
+                <button class="cat-pill" data-category="Bolalar kitoblari">Bolalar kitoblari</button>
+                <button class="cat-pill" data-category="Ilmiy kitoblar">Ilmiy kitoblar</button>
+                <button class="cat-pill" data-category="Bestsellerlar">Bestsellerlar</button>
+            </div>
+
+            <!-- Qidiruv va Saralash Paneli -->
+            <div class="filter-toolbar">
+                <div class="catalog-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="catalogSearchInput" placeholder="Kitob nomi yoki muallif ismi bo‘yicha qidirish...">
+                    <button type="button" id="clearSearchBtn" class="clear-btn hidden" title="Tozalash">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-right">
+                    <span class="results-count" id="resultsCount">45 ta kitob topildi</span>
+                    <div class="sort-wrapper">
+                        <label for="sortSelect"><i class="fa-solid fa-arrow-up-wide-short"></i> Saralash:</label>
+                        <select id="sortSelect">
+                            <option value="default">Standart tartib</option>
+                            <option value="popular">Eng mashhur kitoblar</option>
+                            <option value="price-asc">Eng arzon kitoblar</option>
+                            <option value="price-desc">Eng qimmat kitoblar</option>
+                            <option value="title-asc">Alifbo bo‘yicha (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kitoblar Ro'yxati (Grid) -->
+            <div class="books-grid" id="booksGrid">
+                <!-- JavaScript orqali dinamik to'ldiriladi -->
+            </div>
+
+            <!-- Natija topilmaganda -->
+            <div class="empty-state hidden" id="emptyState">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <h3>Afsuski, hech qanday kitob topilmadi</h3>
+                <p>Qidiruv so‘zini o‘zgartirib ko‘ring yoki barcha kategoriyalarni tanlang.</p>
+                <button class="btn btn-primary" id="resetFiltersBtn">Barcha kitoblarni ko‘rsatish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eng Ko'p Sotilgan Kitoblar -->
+    <section class="highlight-section bg-beige section-padding" id="bestsellers">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <span class="section-tag">O‘quvchilar tanlovi</span>
+                    <h2 class="section-title">Eng ko‘p sotilgan kitoblar</h2>
+                </div>
+                <a href="#catalog" class="view-all-link" data-filter-trigger="Bestsellerlar">
+                    Barchasini ko‘rish <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="books-grid" id="bestsellersGrid"></div>
+        </div>
+    </section>
+
+    <!-- Yangi Kelgan Kitoblar -->
+    <section class="highlight-section section-padding" id="new-arrivals">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <span class="section-tag">Yangi nashrlar</span>
+                    <h2 class="section-title">Yangi kelgan kitoblar</h2>
+                </div>
+                <a href="#catalog" class="view-all-link" data-filter-trigger="all">
+                    Katalogga o‘tish <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="books-grid" id="newArrivalsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Chegirmadagi Kitoblar -->
+    <section class="highlight-section bg-navy text-light section-padding" id="discounts">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <span class="section-tag gold-tag">Maxsus taklif</span>
+                    <h2 class="section-title text-white">Chegirmadagi kitoblar</h2>
+                </div>
+                <span class="promo-timer"><i class="fa-regular fa-clock"></i> Aksiyalar soni cheklangan</span>
+            </div>
+            <div class="books-grid" id="discountsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Biz Haqimizda -->
+    <section class="about-section section-padding" id="about">
+        <div class="container about-grid">
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" alt="Kutubxona muhiti" class="about-img-main">
+                <div class="experience-card">
+                    <span class="exp-number">10+</span>
+                    <span class="exp-text">Yillik tajriba va kitobxonlar ishonchi</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-tag">Biz haqimizda</span>
+                <h2 class="section-title">Kitobxonlik madaniyatini yangi bosqichga olib chiqamiz</h2>
+                <p><strong>"Kitoblar Olami"</strong> — bu shunchaki onlayn do‘kon emas, balki har bir kitobsevar uchun ilhom va bilim maskanidir. Biz O‘zbekistonning yetakchi nashriyotlari hamda jahon bestsellerlarini eng qulay narxlarda xonadoningizgacha yetkazib beramiz.</p>
+                <div class="features-list">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fa-solid fa-certificate"></i></div>
+                        <div>
+                            <h4>Sifatli bosma va original nashrlar</h4>
+                            <p>Faqat rasmiy nashriyotlarning litsenziyalangan mahsulotlari.</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                        <div>
+                            <h4>Respublika bo‘ylab tezkor yetkazish</h4>
+                            <p>Toshkent bo‘ylab 24 soat ichida, viloyatlarga 2–3 ish kunida.</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                        <div>
+                            <h4>Har bir xaridda sovg‘a xatcho‘plar</h4>
+                            <p>Har bir buyurtmaga maxsus dizayndagi xatcho‘p qo‘shib beriladi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mijozlar Fikrlari -->
+    <section class="testimonials-section bg-beige section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Fikr-mulohazalar</span>
+                <h2 class="section-title">Kitobxonlarimiz biz haqimizda</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Buyurtma berganimdan so‘ng atigi 4 soat ichida kitoblarni yetkazib berishdi. Qadoqlanishi juda chiroyli, ichida sovg‘a xatcho‘pi ham bor ekan. Katta rahmat!"</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">MA</div>
+                        <div>
+                            <h4>Malika Abdullayeva</h4>
+                            <span>Toshkent shahri</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Biznes va psixologiya bo‘limidagi kitoblar assortimenti juda boy. 'Atom odatlar' va 'Boy ota, kambag‘al ota' kitoblarini chegirmada sotib oldim."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">JK</div>
+                        <div>
+                            <h4>Jasurbek Karimov</h4>
+                            <span>Samarqand viloyati</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="testimonial-text">"Farzandlarim uchun ertak kitoblar buyurtma qildim. Rasmlari tiniq, muqovasi qattiq va sifatli. Endi doimiy mijozingizman!"</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">NR</div>
+                        <div>
+                            <h4>Nilufar Rahmonova</h4>
+                            <span>Andijon viloyati</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yangiliklarga Obuna Bo'lish -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="newsletter-text">
+                    <h2>Yangi kitoblar va chegirmalardan xabardor bo‘ling!</h2>
+                    <p>Elektron pochtangizni qoldiring va birinchi buyurtmangiz uchun <strong>15% chegirma promokodini</strong> qo‘lga kiriting.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <div class="input-group">
+                        <input type="email" id="newsletterEmail" placeholder="Elektron pochta manzilingiz..." required>
+                        <button type="submit" class="btn btn-gold">Obuna bo‘lish</button>
+                    </div>
+                    <small class="form-feedback" id="newsletterFeedback"></small>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aloqa Bo'limi -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <span class="section-tag">Bog‘lanish</span>
+                <h2 class="section-title">Savollaringiz bormi? Biz bilan bog‘laning</h2>
+                <p>Kitob tanlashda yordam kerakmi yoki hamkorlik taklifingiz bormi? Bizga xabar yozing, mutaxassislarimiz tez orada javob berishadi.</p>
+
+                <div class="contact-cards">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Manzilimiz</h4>
+                            <p>Toshkent sh., Amir Temur shoh ko‘chasi, 45-uy</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <div>
+                            <h4>Telefon raqam</h4>
+                            <p>+998 (90) 123-45-67 / +998 (71) 200-00-00</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h4>Elektron pochta</h4>
+                            <p>info@kitoblarolami.uz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-card">
+                <h3>Xabar yuborish</h3>
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="contactName">Ismingiz *</label>
+                        <input type="text" id="contactName" placeholder="Masalan: Sardor Alimov" required>
+                        <span class="error-msg" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Telefon raqamingiz *</label>
+                        <input type="tel" id="contactPhone" placeholder="+998 90 123 45 67" required>
+                        <span class="error-msg" id="phoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email (ixtiyoriy)</label>
+                        <input type="email" id="contactEmail" placeholder="example@mail.uz">
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Xabaringiz *</label>
+                        <textarea id="contactMessage" rows="4" placeholder="Qaysi kitobni izlayapsiz yoki savolingizni yozing..." required></textarea>
+                        <span class="error-msg" id="messageError"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span>Xabarni yuborish</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    <div class="form-success-banner hidden" id="contactSuccess">
+                        <i class="fa-solid fa-circle-check"></i> Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog‘lanamiz.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo footer-logo">
+                    <span class="logo-icon">📚</span>
+                    <div class="logo-text">
+                        <span class="brand-name">Kitoblar Olami</span>
+                        <span class="brand-sub">Bilim va ma'rifat maskani</span>
+                    </div>
+                </a>
+                <p>O‘zbekistondagi eng yirik va zamonaviy onlayn kitob do‘koni. Biz bilan mutolaa zavqini his eting.</p>
+                <div class="social-links">
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Tezkor havolalar</h4>
+                <ul>
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#catalog">Barcha kitoblar</a></li>
+                    <li><a href="#bestsellers">Bestsellerlar</a></li>
+                    <li><a href="#discounts">Chegirmalar</a></li>
+                    <li><a href="#about">Biz haqimizda</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Kategoriyalar</h4>
+                <ul>
+                    <li><a href="#catalog" data-cat="Badiiy adabiyot">Badiiy adabiyot</a></li>
+                    <li><a href="#catalog" data-cat="Biznes va motivatsiya">Biznes va motivatsiya</a></li>
+                    <li><a href="#catalog" data-cat="Psixologiya">Psixologiya</a></li>
+                    <li><a href="#catalog" data-cat="Tarix">Tarix</a></li>
+                    <li><a href="#catalog" data-cat="Bolalar kitoblari">Bolalar kitoblari</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Bog‘lanish uchun</h4>
+                <p><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</p>
+                <p><i class="fa-solid fa-envelope"></i> info@kitoblarolami.uz</p>
+                <p><i class="fa-solid fa-location-dot"></i> Toshkent sh., Amir Temur ko‘chasi, 45</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Kitoblar Olami. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Savatcha Yon Paneli (Drawer) -->
+    <div class="drawer-overlay" id="cartOverlay"></div>
+    <aside class="side-drawer" id="cartDrawer" aria-hidden="true">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Savatchangiz</h3>
+            <button class="close-drawer" id="closeCartBtn" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- Savatcha elementlari JS orqali chiqadi -->
+        </div>
+        <div class="drawer-footer" id="cartFooter">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Mahsulotlar soni:</span>
+                    <strong id="cartTotalItems">0 ta</strong>
+                </div>
+                <div class="summary-row total">
+                    <span>Jami summa:</span>
+                    <strong id="cartTotalPrice">0 so‘m</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">
+                <span>Buyurtmani rasmiylashtirish</span>
+                <i class="fa-solid fa-check"></i>
+            </button>
+            <button class="btn btn-outline btn-full btn-sm" id="clearCartBtn" style="margin-top: 8px;">
+                Savatchani tozalash
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sevimlilar Yon Paneli (Drawer) -->
+    <div class="drawer-overlay" id="wishlistOverlay"></div>
+    <aside class="side-drawer" id="wishlistDrawer" aria-hidden="true">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-heart" style="color: #e11d48;"></i> Sevimli kitoblar</h3>
+            <button class="close-drawer" id="closeWishlistBtn" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlistItemsContainer">
+            <!-- Sevimlilar JS orqali chiqadi -->
+        </div>
+    </aside>
+
+    <!-- Kitob Haqida Batafsil Modal Oyna -->
+    <div class="modal-overlay" id="bookModalOverlay">
+        <div class="modal-box" id="bookModal">
+            <button class="modal-close" id="closeModalBtn" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-content" id="modalContent">
+                <!-- JS orqali dinamik to'ldiriladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Buyurtma Rasmiylashtirish Modali -->
+    <div class="modal-overlay" id="checkoutModalOverlay">
+        <div class="modal-box checkout-modal">
+            <button class="modal-close" id="closeCheckoutModalBtn" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+            <div class="checkout-content">
+                <h3>Buyurtmani rasmiylashtirish</h3>
+                <p>Ma'lumotlaringizni kiriting, operatorimiz siz bilan bog‘lanadi.</p>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="orderName">F.I.Sh. *</label>
+                        <input type="text" id="orderName" required placeholder="Ism va familiyangiz">
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPhone">Telefon raqam *</label>
+                        <input type="tel" id="orderPhone" required placeholder="+998 90 123 45 67">
+                    </div>
+                    <div class="form-group">
+                        <label for="orderAddress">Yetkazib berish manzili *</label>
+                        <input type="text" id="orderAddress" required placeholder="Shahar, tuman, ko‘cha, uy">
+                    </div>
+                    <div class="order-total-preview">
+                        <span>To‘lanadigan summa:</span>
+                        <strong id="checkoutFinalAmount">0 so‘m</strong>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Buyurtmani tasdiqlash</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirishnoma (Toast Notification) -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
